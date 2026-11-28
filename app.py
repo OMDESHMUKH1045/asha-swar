@@ -28,6 +28,7 @@ st.markdown("""<style>
   [data-testid="stAlert"]{border-radius:14px}
   [data-testid="stButton"] button,[data-testid="stDownloadButton"] button{border-radius:11px;min-height:2.8rem;font-weight:650;border-color:#bdd9cb}
   [data-testid="stButton"] button[kind="primary"],[data-testid="stDownloadButton"] button[kind="primary"]{background:var(--deep);border-color:var(--deep)}
+  [data-testid="stButton"] button[kind="primary"]:disabled{background:#e9f0ec;border-color:#d4e1d9;color:#647a75;box-shadow:none;opacity:1}
   [data-testid="stButton"] button:focus-visible,[data-testid="stDownloadButton"] button:focus-visible{outline:3px solid #c77e25;outline-offset:2px}
   [data-testid="stAudioInput"]{border-radius:13px}
   .app-hero{padding:1.4rem 1.6rem 1.5rem;border:1px solid #cee4d7;border-radius:22px;background:linear-gradient(116deg,#e2f3e9,#f4fbf6 65%,#e8f4f0);margin-bottom:.7rem}
