@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8f4">
   <meta name="description" content="Explore how ASHA Voice Register turns multilingual home-visit notes into reviewable patient records. Try a guided sample, then open the full prototype.">
-  <title>ASHA Voice Register — One voice note. A complete patient record.</title>
+  <title>ASHA Voice Register — Speak the visit. Review the record.</title>
   <style>
     :root{--paper:#f7f8f4;--white:#fff;--ink:#102d32;--muted:#617579;--teal:#087a70;--teal-dark:#075d57;--mint:#e3f1eb;--line:#dce6e1;--orange:#c36a18;--orange-bg:#fff1df;--red:#b63834;--red-bg:#fff0ed;--green:#287653;--green-bg:#e4f3e9;--shadow:0 22px 70px #173c3515;--radius:24px}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #e5963f;outline-offset:4px}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.topbar{height:76px;position:sticky;top:0;z-index:20;background:#f7f8f4eF;backdrop-filter:blur(12px);border-bottom:1px solid #dce6e18c}.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.04em;font-size:18px}.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--teal);color:white;font-size:15px}.navlinks{display:flex;align-items:center;gap:25px;color:#496166;font-size:13px;font-weight:650}.navlinks a:hover{color:var(--teal)}.nav-actions{display:flex;align-items:center;gap:10px}.btn{border:0;border-radius:12px;padding:13px 18px;font-size:13px;font-weight:750;display:inline-flex;align-items:center;gap:9px;transition:transform .2s,background .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px)}.btn-primary{background:var(--teal);color:white;box-shadow:0 8px 20px #087a7024}.btn-primary:hover{background:var(--teal-dark)}.btn-light{background:white;color:var(--ink);border:1px solid var(--line)}.btn-small{padding:10px 14px}.github-pending{opacity:.72;cursor:not-allowed}.mobile-menu{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;color:var(--ink)}
@@ -63,6 +63,47 @@
     @media(max-width:720px){.wrap{width:min(100% - 32px,560px)}.topbar{height:64px}.brand{font-size:15px}.navlinks{gap:2px;padding:14px 20px}.navlinks a{width:100%;font-size:16px}.mobile-menu{padding:8px 12px}.hero{padding:48px 0 58px;gap:34px;grid-template-columns:1fr}.hero:before{inset:20% -5% 7% -5%}.hero h1{font-size:clamp(41px,11vw,58px)}.lede{font-size:16px}.hero-ctas{margin:24px 0}.hero-ctas .btn{justify-content:center}.trustline{gap:8px}.trustline span{font-size:12px}.section{padding:64px 0}.section-head{margin-bottom:30px}.section-head h2,.split h2{font-size:clamp(32px,8vw,43px)}.problem-grid,.feature-grid{grid-template-columns:1fr}.problem-item{padding:17px 18px}.pipeline-grid{grid-template-columns:1fr}.stage,.stage:last-child{grid-column:auto;min-height:0;padding:17px 18px}.stage h3{margin:6px 0 3px}.stage-detail{margin-top:12px}.demo-body{padding:15px}.demo-note{font-size:14px}.demo-footer{padding:15px}.mock-tabs{gap:5px}.mock-tabs button{padding:11px 14px}.tech{gap:10px}.tech-item{padding:13px}.cta-inner .btn{width:100%}}
     @media(max-width:380px){.brand{font-size:13px}.brand-mark{width:30px;height:30px}.hero-ctas{flex-direction:column}.demo-actions{flex-wrap:wrap}.trustline span{width:100%}}
     @media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important}}
+
+    /* Layout and workflow diagram refinements */
+    html{background:var(--paper);overflow-x:clip}
+    body{width:100%;max-width:100%;overflow-x:clip}
+    .topbar,.section,.github-cta,.footer{width:100%}
+    .hero{isolation:isolate}
+    .section-head h2,.split h2,.cta-inner h2{max-width:20ch;margin-left:auto;margin-right:auto;text-wrap:balance}
+    .split h2{margin-left:0}
+    .section-head p{max-width:65ch;margin-left:auto;margin-right:auto}
+    .problem-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .problem-item{min-width:0;min-height:160px}
+    .pipeline{background:#e8f3ec}
+    .pipeline .section-head{margin-bottom:36px}
+    .pipeline-grid{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:stretch}
+    .pipeline-grid:before{content:"";position:absolute;top:23px;left:30px;right:30px;height:2px;background:#a4c3c0;z-index:0}
+    .stage{position:relative;z-index:1;min-width:0;min-height:182px;border:1px solid #c4d9d5;border-radius:17px;background:#fff;color:var(--ink);box-shadow:0 4px 14px rgba(17,63,55,.04);padding:16px 14px 15px;text-align:left;transform:none;transition:background .18s,color .18s,border-color .18s,box-shadow .18s}
+    .stage:hover{transform:none;border-color:#3475b6;box-shadow:0 10px 23px rgba(26,79,125,.12)}
+    .stage.selected,.stage.selected:hover{background:#165b9f;color:#fff;border-color:#165b9f;box-shadow:0 15px 30px rgba(22,91,159,.24);transform:none}
+    .stage .n{display:flex;align-items:center;justify-content:center;width:34px;height:34px;overflow:hidden;white-space:nowrap;border-radius:50%;background:#e8f1f8;color:#195b93;font-size:0;letter-spacing:0}
+    .stage .n{font-size:12px;font-weight:850}
+    .stage.selected .n{background:#fff;color:#165b9f}
+    .stage h3{font-size:16px;line-height:1.2;margin:20px 0 8px;letter-spacing:-.02em}
+    .stage p{font-size:12px;line-height:1.5;color:#4b6568;margin:0}
+    .stage.selected p{color:#e5f2ff}
+    .stage-detail{display:block;max-width:860px;margin:22px auto 0;padding:24px 28px;border:1px solid #a8cce6;border-left:5px solid #165b9f;border-radius:16px;background:#fff;box-shadow:0 12px 32px rgba(22,91,159,.08)}
+    .stage-detail-kicker{display:block;font-size:11px;font-weight:850;letter-spacing:.1em;color:#165b9f}
+    .stage-detail h3{font-size:22px;line-height:1.25;letter-spacing:-.035em;margin:8px 0 6px}
+    .stage-detail p{font-size:15px;line-height:1.65;margin:0;max-width:70ch;color:#415d62}
+    .stage:focus-visible{outline:3px solid #e39528;outline-offset:3px}
+    @media(max-width:1100px){.pipeline-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.pipeline-grid:before{display:none}.stage{min-height:154px}.stage h3{margin-top:12px}}
+    @media(max-width:720px){
+      .navlinks{display:none;position:absolute;top:63px;left:0;right:0;min-height:0;padding:12px 20px;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;box-shadow:0 16px 28px rgba(17,52,47,.1)}
+      .navlinks.open{display:flex}.navlinks a{min-height:44px}
+      .hero{min-width:0}.demo-shell{min-width:0}
+      .section-head h2,.split h2{max-width:none}
+      .problem-grid{grid-template-columns:1fr;gap:12px}.problem-item{min-height:0}
+      .pipeline-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .stage,.stage:last-child{min-height:135px;padding:13px}.stage h3{font-size:15px;margin:10px 0 5px}.stage p{font-size:12px}
+      .stage-detail{padding:19px 20px;margin-top:14px}.stage-detail h3{font-size:20px}
+    }
+    @media(max-width:430px){.pipeline-grid{grid-template-columns:1fr}.stage,.stage:last-child{min-height:0;display:grid;grid-template-columns:38px 1fr;column-gap:10px;align-items:start}.stage .n{grid-row:span 2}.stage h3{margin:0 0 3px}.stage p{grid-column:2}.section{padding:60px 0}}
   </style>
 </head>
 <body>
@@ -103,10 +144,10 @@
 
     <section class="section pipeline" id="how"><div class="wrap">
       <div class="section-head reveal"><span class="eyebrow">How it works</span><h2>From voice to a record you can review.</h2><p>Each stage has a clear job, and the worker confirms the result before it enters the session register.</p></div>
-      <div class="pipeline-grid reveal" id="pipelineGrid">
-        <button class="stage selected" data-stage="0"><span class="n">01 · SPEAK</span><h3>Voice note</h3><p>Natural home-visit speech</p></button><button class="stage" data-stage="1"><span class="n">02 · TRANSCRIBE</span><h3>Saaras STT</h3><p>Speech becomes text</p></button><button class="stage" data-stage="2"><span class="n">03 · EXTRACT</span><h3>Patient fields</h3><p>One or more records</p></button><button class="stage" data-stage="3"><span class="n">04 · VERIFY</span><h3>Source quotes</h3><p>Field-to-transcript links</p></button><button class="stage" data-stage="4"><span class="n">05 · CHECK</span><h3>Python rules</h3><p>Transparent rule flags</p></button><button class="stage" data-stage="5"><span class="n">06 · CONFIRM</span><h3>Bulbul TTS</h3><p>Read back before save</p></button><button class="stage" data-stage="6"><span class="n">07 · REGISTER</span><h3>CSV export</h3><p>Confirmed session records</p></button>
+      <div class="pipeline-grid reveal" id="pipelineGrid" aria-label="Seven steps from voice note to confirmed register">
+        <button class="stage selected" data-stage="0" type="button" aria-pressed="true" aria-controls="stageDetailPanel"><span class="n">01</span><h3>Voice note</h3><p>Natural home-visit speech</p></button><button class="stage" data-stage="1" type="button" aria-pressed="false" aria-controls="stageDetailPanel"><span class="n">02</span><h3>Saaras STT</h3><p>Speech becomes text</p></button><button class="stage" data-stage="2" type="button" aria-pressed="false" aria-controls="stageDetailPanel"><span class="n">03</span><h3>Patient fields</h3><p>One or more records</p></button><button class="stage" data-stage="3" type="button" aria-pressed="false" aria-controls="stageDetailPanel"><span class="n">04</span><h3>Source quotes</h3><p>Field-to-transcript links</p></button><button class="stage" data-stage="4" type="button" aria-pressed="false" aria-controls="stageDetailPanel"><span class="n">05</span><h3>Python rules</h3><p>Transparent rule flags</p></button><button class="stage" data-stage="5" type="button" aria-pressed="false" aria-controls="stageDetailPanel"><span class="n">06</span><h3>Bulbul TTS</h3><p>Read back before save</p></button><button class="stage" data-stage="6" type="button" aria-pressed="false" aria-controls="stageDetailPanel"><span class="n">07</span><h3>CSV export</h3><p>Confirmed session records</p></button>
       </div>
-      <div class="stage-detail reveal"><span class="num" id="stageNum">01</span><p id="stageDetail">The ASHA worker speaks a visit note in their natural language. A single note can include more than one patient.</p></div>
+      <div class="stage-detail reveal" id="stageDetailPanel" role="status" aria-live="polite"><span class="stage-detail-kicker">SELECTED STEP <span id="stageNum">01</span> / 07</span><h3 id="stageTitle">Voice note</h3><p id="stageDetail">The ASHA worker speaks a visit note in their natural language. A single note can include more than one patient.</p></div>
     </div></section>
 
     <section class="section"><div class="wrap split">
@@ -143,7 +184,7 @@
     function confirmDemo(){if(confirmed)return;confirmed=true;setStep(6);runBtn.textContent='✓ Added';runBtn.disabled=true;document.getElementById('sourcePreview').innerHTML='<span>SESSION REGISTER</span><strong>Kamla Devi · 25 · Confirmed</strong>'}
     redoBtn.addEventListener('click',resetDemo);
     document.querySelectorAll('#demo .lang').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#demo .lang').forEach(x=>x.classList.toggle('active',x===b));document.querySelector('.demo-note').textContent=notes[b.dataset.lang]}));
-    const details=['A natural voice note starts the workflow.','The original-language speech is transcribed for review.','The model extracts fields for every patient it identifies.','A selected value can point back to its exact source phrase.','Python evaluates configured rules and returns a reasoned label.','A spoken summary lets the worker check the record.','Only confirmed records enter the session register.'];document.querySelectorAll('.stage').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.stage').forEach(x=>x.classList.toggle('selected',x===btn));const i=Number(btn.dataset.stage);document.getElementById('stageNum').textContent=String(i+1).padStart(2,'0');document.getElementById('stageDetail').textContent=details[i]}));
+    const details=['The ASHA worker speaks a visit note in their natural language. A single note can include more than one patient.','Saaras converts the spoken note to text so the worker can review what was heard.','The model extracts patient details. If the note mentions multiple people, it creates separate records.','Each extracted value can show its supporting phrase from the transcript for a quick check.','Configured Python rules assess the record and explain why a flag appears. The model does not assign risk.','The reviewed record is read back aloud so the worker can check it before saving.','Only confirmed records enter the session register, where they can be exported as CSV.'];const stages=[...document.querySelectorAll('.stage')];stages.forEach(btn=>btn.addEventListener('click',()=>{stages.forEach(x=>{const active=x===btn;x.classList.toggle('selected',active);x.setAttribute('aria-pressed',String(active))});const i=Number(btn.dataset.stage);document.getElementById('stageNum').textContent=String(i+1).padStart(2,'0');document.getElementById('stageTitle').textContent=btn.querySelector('h3').textContent;document.getElementById('stageDetail').textContent=details[i]}));
     document.querySelectorAll('#languageSwitcher .lang').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#languageSwitcher .lang').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('languageTranscript').textContent=languageLines[b.dataset.lang];document.getElementById('languageName').textContent=b.textContent}));
     document.querySelectorAll('[data-highlight]').forEach(b=>b.addEventListener('click',()=>{const lang=document.getElementById('languageName').textContent.toLowerCase();const val=b.dataset.highlight==='age'?(lang.includes('मराठी')?'“25 वर्षांची आहे”':lang.includes('हिंदी')?'“उम्र 25 साल है”':'“25 saal ki hai”'):(lang.includes('मराठी')?'“Hb 8.5 आहे”':lang.includes('हिंदी')?'“Hb 8.5 है”':'“Hb 8.5 hai”');document.getElementById('languageSource').textContent='Source in transcript: '+val;document.getElementById('languageTranscript').innerHTML=languageLines[lang.includes('मराठी')?'marathi':lang.includes('हिंदी')?'hindi':'hinglish'].replace(val.replace(/[“”]/g,''),'<mark>'+val.replace(/[“”]/g,'')+'</mark>')}));
     const mockCopy={voice:['Voice input','“Kamla Devi, 25 saal ki hai. ANC visit tha. Hb 8.5 hai.”','A demo note can be selected or recorded in the Streamlit app.'],extract:['Patient extraction','Kamla Devi · 25 years · ANC · Hb 8.5','Each field is shown with its transcript quote; multiple patients become separate review cards.'],rules:['Rule assessment','URGENT · Hb below configured threshold · danger-sign keyword detected','Risk classification happens in deterministic Python rules, not the language model.'],register:['Confirmed register','Kamla Devi · 25 · ANC · 8.5 · urgent','Only records confirmed by the worker are added to the session register and CSV export.']};const mockTabs=[...document.querySelectorAll('[data-mock]')];function selectMockTab(b,focus=false){mockTabs.forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-selected',String(active));x.tabIndex=active?0:-1});const d=mockCopy[b.dataset.mock];const panel=document.getElementById('mockScreen');panel.setAttribute('aria-labelledby',b.id);panel.innerHTML='<h3>'+d[0]+'</h3><p class="mock-quote">'+d[1]+'</p><p>'+d[2]+'</p>';if(focus)b.focus()}mockTabs.forEach((b,i)=>{b.addEventListener('click',()=>selectMockTab(b));b.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(i+1)%mockTabs.length;else if(e.key==='ArrowLeft')next=(i-1+mockTabs.length)%mockTabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=mockTabs.length-1;else return;e.preventDefault();selectMockTab(mockTabs[next],true)})});
@@ -152,3 +193,4 @@
   </script>
 </body>
 </html>
+
