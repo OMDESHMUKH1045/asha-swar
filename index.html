@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8f4">
-  <meta name="description" content="ASHA Voice Register turns multilingual home-visit notes into reviewable, explainable patient records.">
+  <meta name="description" content="Explore how ASHA Voice Register turns multilingual home-visit notes into reviewable patient records. Try a guided sample, then open the full prototype.">
   <title>ASHA Voice Register — One voice note. A complete patient record.</title>
   <style>
     :root{--paper:#f7f8f4;--white:#fff;--ink:#102d32;--muted:#617579;--teal:#087a70;--teal-dark:#075d57;--mint:#e3f1eb;--line:#dce6e1;--orange:#c36a18;--orange-bg:#fff1df;--red:#b63834;--red-bg:#fff0ed;--green:#287653;--green-bg:#e4f3e9;--shadow:0 22px 70px #173c3515;--radius:24px}
@@ -13,27 +13,77 @@
     @media(max-width:1000px){.navlinks{gap:13px}.navlinks a:nth-child(4),.navlinks a:nth-child(5){display:none}.hero{gap:30px;grid-template-columns:.84fr 1.16fr}.pipeline-grid{grid-template-columns:repeat(4,1fr)}.stage{min-height:145px}.problem-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:720px){.wrap{width:min(100% - 28px,540px)}.topbar{height:64px}.navlinks{display:none;position:absolute;top:63px;left:0;right:0;background:var(--paper);padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.navlinks a:nth-child(4),.navlinks a:nth-child(5){display:block}.nav-actions .btn-light{display:none}.mobile-menu{display:block}.hero{grid-template-columns:1fr;padding:48px 0 54px;min-height:unset;gap:34px}.hero h1{font-size:52px}.lede{font-size:15px}.demo-body{padding:15px}.section{padding:68px 0}.problem-grid{grid-template-columns:1fr 1fr;gap:12px}.problem-item{padding:16px 8px 16px 0}.pipeline-grid{grid-template-columns:repeat(2,1fr)}.stage{min-height:140px}.stage:last-child{grid-column:span 2}.split{grid-template-columns:1fr;gap:25px}.logic-columns{grid-template-columns:1fr;gap:13px}.logic-arrow{transform:rotate(90deg)}.feature-grid{grid-template-columns:1fr 1fr;gap:0 18px}.split-records{grid-template-columns:1fr}.mock-content{grid-template-columns:1fr;gap:10px;padding:16px}.mock-tabs{flex-direction:row;overflow:auto}.mock-tabs button{white-space:nowrap}.tech{grid-template-columns:1fr 1fr;gap:20px}.cta-inner,.footer-inner{align-items:flex-start;flex-direction:column}.cta-inner .btn{align-self:stretch;justify-content:center}.demo-footer{align-items:flex-start;flex-direction:column}.demo-actions{width:100%}.demo-actions button{flex:1}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+    /* 2026 landing page refresh: task-led hierarchy and accessible controls */
+    :root{--paper:#f5f8f5;--ink:#123238;--muted:#455f62;--teal:#086b61;--teal-dark:#064d47;--mint:#e1f2e9;--line:#cbded4;--shadow:0 24px 60px rgba(17,52,47,.11)}
+    body{font-size:16px;background:var(--paper)}
+    .wrap{width:min(1180px,calc(100% - 48px))}
+    .topbar{height:72px;background:rgba(245,248,245,.94);border-bottom:1px solid var(--line)}
+    .brand{letter-spacing:-.035em;font-size:17px}.brand-mark{border-radius:11px;background:var(--teal-dark)}
+    .navlinks{font-size:14px;gap:22px;color:#355458}
+    .navlinks a,.mobile-menu{min-height:44px;display:inline-flex;align-items:center}
+    .btn{min-height:46px;font-size:14px;border-radius:13px;padding:12px 19px}
+    .btn-primary{background:var(--teal-dark);box-shadow:0 9px 22px rgba(6,77,71,.15)}
+    .hero{position:relative;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;padding:84px 0 100px;min-height:680px}
+    .hero:before{content:"";position:absolute;z-index:-1;inset:4% -8% 5% 42%;background:radial-gradient(ellipse at center,rgba(89,174,143,.2),transparent 69%);pointer-events:none}
+    .eyebrow{font-size:12px;letter-spacing:.105em}
+    .hero h1{font-size:clamp(54px,5.8vw,82px);line-height:1.02;max-width:600px;letter-spacing:-.06em}
+    .hero h1 span{color:var(--teal)}
+    .lede{font-size:18px;line-height:1.7;color:#38565a}
+    .hero-ctas{gap:12px;margin:29px 0 31px}
+    .trustline{gap:14px;font-size:13px;color:#37595b}
+    .trustline span{border:1px solid var(--line);background:#fff9;border-radius:100px;padding:8px 11px}
+    .trustline b{font-size:13px}
+    .demo-shell{border-radius:22px;border-color:#c4dcd0;box-shadow:0 32px 90px rgba(17,63,55,.16)}
+    .demo-top{background:#f8fbf8}
+    .demo-body{padding:22px}
+    .sample-notice{margin:0 0 19px;padding:11px 13px;background:#e6f3ed;border:1px solid #b9d8c9;border-radius:10px;color:#164c43;font-size:13px;line-height:1.5;font-weight:650}
+    .sample-notice span{font-size:10px;margin-right:6px}
+    .status,.demo-heading small,.patient-meta,.source-preview,.demo-footer p,.step-text,.risk-pill{font-size:12px}
+    .demo-heading b,.demo-note,.patient-name,.stage-detail p{font-size:14px}
+    .lang,.record,.demo-actions button,.field-row button,.mock-tabs button{min-height:44px;font-size:13px}
+    .demo-actions button{padding:10px 12px}
+    .section{padding:88px 0}
+    .section-head{max-width:720px;margin-bottom:44px}
+    .section-head h2,.split h2{line-height:1.12}
+    .section-head p,.split p{font-size:16px}
+    .problem-grid{gap:18px}.problem-item{padding:22px 20px;border:1px solid var(--line);border-radius:15px;background:#fbfdfb}.problem-item h3{font-size:18px}.problem-item p,.feature p{font-size:14px}
+    .pipeline{background:#e8f3ec}.pipeline-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .stage{min-height:152px;padding:19px;text-align:left;cursor:pointer}
+    .stage h3{font-size:16px}.stage p{font-size:13px}.stage .n{font-size:11px}
+    .stage-detail{max-width:none;border:1px solid var(--line)}
+    .feature-grid{gap:0 30px}.feature h3{font-size:17px}.feature .tag{font-size:11px}
+    .tech-item small{font-size:11px}.tech-item b{font-size:15px}
+    .mock-tabs button{font-size:14px}.mock-screen p{font-size:14px}
+    .footer small,.disclaimer{font-size:13px}
+    .github-cta{background:#dcefe5}
+    a:hover{text-decoration-thickness:1px}
+    :focus-visible{outline:3px solid #ba6c11;outline-offset:3px}
+    @media(max-width:1000px){.hero{gap:32px}.pipeline-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stage:last-child{grid-column:auto}}
+    @media(max-width:720px){.wrap{width:min(100% - 32px,560px)}.topbar{height:64px}.brand{font-size:15px}.navlinks{gap:2px;padding:14px 20px}.navlinks a{width:100%;font-size:16px}.mobile-menu{padding:8px 12px}.hero{padding:48px 0 58px;gap:34px;grid-template-columns:1fr}.hero:before{inset:20% -5% 7% -5%}.hero h1{font-size:clamp(41px,11vw,58px)}.lede{font-size:16px}.hero-ctas{margin:24px 0}.hero-ctas .btn{justify-content:center}.trustline{gap:8px}.trustline span{font-size:12px}.section{padding:64px 0}.section-head{margin-bottom:30px}.section-head h2,.split h2{font-size:clamp(32px,8vw,43px)}.problem-grid,.feature-grid{grid-template-columns:1fr}.problem-item{padding:17px 18px}.pipeline-grid{grid-template-columns:1fr}.stage,.stage:last-child{grid-column:auto;min-height:0;padding:17px 18px}.stage h3{margin:6px 0 3px}.stage-detail{margin-top:12px}.demo-body{padding:15px}.demo-note{font-size:14px}.demo-footer{padding:15px}.mock-tabs{gap:5px}.mock-tabs button{padding:11px 14px}.tech{gap:10px}.tech-item{padding:13px}.cta-inner .btn{width:100%}}
+    @media(max-width:380px){.brand{font-size:13px}.brand-mark{width:30px;height:30px}.hero-ctas{flex-direction:column}.demo-actions{flex-wrap:wrap}.trustline span{width:100%}}
+    @media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important}}
   </style>
 </head>
 <body>
   <header class="topbar"><nav class="nav wrap" aria-label="Main navigation">
-    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">AV</span> ASHA Voice Register</a>
+    <a class="brand" href="#home" aria-label="ASHA Voice Register, back to top"><span class="brand-mark" aria-hidden="true">AV</span> ASHA Voice Register</a>
     <div class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#how">How it works</a><a href="#demo">Demo</a><a href="#features">Features</a><a href="#technology">Technology</a><a href="#github">GitHub</a></div>
-    <div class="nav-actions"><a class="btn btn-primary btn-small" href="#demo">Try the demo <span aria-hidden="true">→</span></a><button class="mobile-menu" id="menuToggle" aria-label="Open navigation" aria-expanded="false">Menu</button></div>
+    <div class="nav-actions"><a class="btn btn-primary btn-small" href="#demo">Try the demo <span aria-hidden="true">→</span></a><button class="mobile-menu" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navlinks">Menu</button></div>
   </nav></header>
 
   <main>
     <section class="hero wrap" id="home">
       <div class="reveal visible">
-        <span class="eyebrow">A voice-first field register</span>
-        <h1>One voice note.<br><span>A complete</span><br>patient record.</h1>
-        <p class="lede">Speak naturally in Hindi, Marathi, English, or Hinglish. ASHA Voice Register turns the visit into structured details, traceable quotes, and transparent rule-triggered flags—then reads it back for confirmation.</p>
+        <span class="eyebrow">Voice-first field documentation · Prototype</span>
+        <h1>Speak the visit.<br><span>Review the record.</span></h1>
+        <p class="lede">A voice-first prototype for ASHA home visits. Turn multilingual notes into separate patient records, check each detail against its source, and confirm before saving.</p>
         <div class="hero-ctas"><a class="btn btn-primary" href="https://asha-voice-register-om.streamlit.app/" target="_blank" rel="noopener">Open the full app <span aria-hidden="true">↗</span></a><a class="btn btn-light" href="https://github.com/OMDESHMUKH1045/asha-swar" target="_blank" rel="noopener">View source <span aria-hidden="true">↗</span></a></div>
-        <div class="trustline"><span><b>01</b> Speak in your language</span><span><b>02</b> Review every field</span><span><b>03</b> Confirm before saving</span></div>
+        <div class="trustline" aria-label="Three steps"><span><b>01</b> Speak naturally</span><span><b>02</b> Check the source</span><span><b>03</b> Confirm the record</span></div>
       </div>
-      <div class="demo-shell reveal" id="demo" aria-label="Interactive workflow demonstration">
+      <div class="demo-shell reveal" id="demo" aria-label="Interactive sample workflow">
         <div class="demo-top"><div class="demo-brand"><span class="brand-mark" aria-hidden="true">AV</span> ASHA Voice Register</div><span class="status" id="demoStatus" aria-live="polite">READY FOR A SAMPLE</span></div>
-        <div class="demo-body">
+        <div class="demo-body"><p class="sample-notice"><span aria-hidden="true">●</span> Guided sample · Uses fictional data. This page does not record audio or process patient information.</p>
           <div class="demo-heading"><b>Home visit · sample note</b><small id="demoStepLabel">Try the flow</small></div>
           <div class="wave" id="wave" aria-hidden="true"></div>
           <div class="demo-note" id="demoTranscript">“Kamla Devi, 25 saal ki hai. ANC visit tha. Hb 8.5 hai aur unko <mark>severe headache</mark> ho raha hai.”</div>
@@ -72,7 +122,7 @@
 
     <section class="section" id="features"><div class="wrap"><div class="section-head reveal"><span class="eyebrow">Built around the field workflow</span><h2>Every step stays reviewable.</h2></div><div class="feature-grid reveal"><article class="feature"><span class="tag">INPUT</span><h3>Voice-first notes</h3><p>Record naturally instead of filling a long form.</p></article><article class="feature"><span class="tag">LANGUAGE</span><h3>Indian language support</h3><p>Hindi, Marathi, English, and code-mixed speech.</p></article><article class="feature"><span class="tag">RECORDS</span><h3>Multi-patient extraction</h3><p>Separate patients mentioned in one note.</p></article><article class="feature"><span class="tag">EVIDENCE</span><h3>Quote traceability</h3><p>Review exact phrases supporting extracted values.</p></article><article class="feature"><span class="tag">RULES</span><h3>Transparent flags</h3><p>Configured Python rules with visible reasons.</p></article><article class="feature"><span class="tag">VOICE</span><h3>Read-back confirmation</h3><p>Hear a spoken summary before confirming.</p></article><article class="feature"><span class="tag">FOLLOW-UP</span><h3>Missing details</h3><p>Ask for missing age or weight by voice.</p></article><article class="feature"><span class="tag">REGISTER</span><h3>Session register</h3><p>Keep confirmed records in the current session.</p></article><article class="feature"><span class="tag">EXPORT</span><h3>CSV download</h3><p>Export only records the worker confirmed.</p></article></div></div></section>
 
-    <section class="section showcase"><div class="wrap"><div class="section-head reveal"><span class="eyebrow">A working prototype</span><h2>Not just an idea. See the product flow.</h2><p>Explore a compact view of the actual prototype stages.</p></div><div class="mock-frame reveal"><div class="mock-bar"><i></i><i></i><i></i><span style="margin-left:10px;color:#738487;font-size:11px">ASHA Voice Register · prototype view</span></div><div class="mock-content"><div class="mock-tabs" role="tablist"><button class="active" data-mock="voice">Voice input</button><button data-mock="extract">Extraction</button><button data-mock="rules">Risk rules</button><button data-mock="register">Register</button></div><div class="mock-screen" id="mockScreen"><h3>Voice input</h3><p class="mock-quote">“Kamla Devi, 25 saal ki hai. ANC visit tha. Hb 8.5 hai.”</p><p>Record a note in Hindi, Marathi, English, or mixed speech, or load a synthetic demo note.</p></div></div></div></div></section>
+    <section class="section showcase"><div class="wrap"><div class="section-head reveal"><span class="eyebrow">A working prototype</span><h2>Not just an idea. See the product flow.</h2><p>Explore a compact view of the actual prototype stages.</p></div><div class="mock-frame reveal"><div class="mock-bar"><i></i><i></i><i></i><span style="margin-left:10px;color:#738487;font-size:11px">ASHA Voice Register · prototype view</span></div><div class="mock-content"><div class="mock-tabs" role="tablist" aria-label="Prototype stages"><button class="active" id="tab-voice" role="tab" aria-selected="true" aria-controls="mockScreen" tabindex="0" data-mock="voice">Voice input</button><button id="tab-extract" role="tab" aria-selected="false" aria-controls="mockScreen" tabindex="-1" data-mock="extract">Extraction</button><button id="tab-rules" role="tab" aria-selected="false" aria-controls="mockScreen" tabindex="-1" data-mock="rules">Risk rules</button><button id="tab-register" role="tab" aria-selected="false" aria-controls="mockScreen" tabindex="-1" data-mock="register">Register</button></div><div class="mock-screen" id="mockScreen" role="tabpanel" aria-labelledby="tab-voice" tabindex="0"><h3>Voice input</h3><p class="mock-quote">“Kamla Devi, 25 saal ki hai. ANC visit tha. Hb 8.5 hai.”</p><p>Record a note in Hindi, Marathi, English, or mixed speech, or load a synthetic demo note.</p></div></div></div></div></section>
 
     <section class="section" id="technology"><div class="wrap"><div class="section-head reveal"><span class="eyebrow">The stack</span><h2>Small pieces, clear responsibilities.</h2></div><div class="tech reveal"><div class="tech-item"><small>Interface</small><b>Streamlit</b></div><div class="tech-item"><small>Speech-to-text</small><b>Sarvam Saaras</b></div><div class="tech-item"><small>Extraction</small><b>Sarvam Chat / LLM</b></div><div class="tech-item"><small>Text-to-speech</small><b>Sarvam Bulbul</b></div><div class="tech-item"><small>Logic & export</small><b>Python rules · CSV</b></div></div></div></section>
 
@@ -96,9 +146,9 @@
     const details=['A natural voice note starts the workflow.','The original-language speech is transcribed for review.','The model extracts fields for every patient it identifies.','A selected value can point back to its exact source phrase.','Python evaluates configured rules and returns a reasoned label.','A spoken summary lets the worker check the record.','Only confirmed records enter the session register.'];document.querySelectorAll('.stage').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.stage').forEach(x=>x.classList.toggle('selected',x===btn));const i=Number(btn.dataset.stage);document.getElementById('stageNum').textContent=String(i+1).padStart(2,'0');document.getElementById('stageDetail').textContent=details[i]}));
     document.querySelectorAll('#languageSwitcher .lang').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#languageSwitcher .lang').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('languageTranscript').textContent=languageLines[b.dataset.lang];document.getElementById('languageName').textContent=b.textContent}));
     document.querySelectorAll('[data-highlight]').forEach(b=>b.addEventListener('click',()=>{const lang=document.getElementById('languageName').textContent.toLowerCase();const val=b.dataset.highlight==='age'?(lang.includes('मराठी')?'“25 वर्षांची आहे”':lang.includes('हिंदी')?'“उम्र 25 साल है”':'“25 saal ki hai”'):(lang.includes('मराठी')?'“Hb 8.5 आहे”':lang.includes('हिंदी')?'“Hb 8.5 है”':'“Hb 8.5 hai”');document.getElementById('languageSource').textContent='Source in transcript: '+val;document.getElementById('languageTranscript').innerHTML=languageLines[lang.includes('मराठी')?'marathi':lang.includes('हिंदी')?'hindi':'hinglish'].replace(val.replace(/[“”]/g,''),'<mark>'+val.replace(/[“”]/g,'')+'</mark>')}));
-    const mockCopy={voice:['Voice input','“Kamla Devi, 25 saal ki hai. ANC visit tha. Hb 8.5 hai.”','A demo note can be selected or recorded in the Streamlit app.'],extract:['Patient extraction','Kamla Devi · 25 years · ANC · Hb 8.5','Each field is shown with its transcript quote; multiple patients become separate review cards.'],rules:['Rule assessment','URGENT · Hb below configured threshold · danger-sign keyword detected','Risk classification happens in deterministic Python rules, not the language model.'],register:['Confirmed register','Kamla Devi · 25 · ANC · 8.5 · urgent','Only records confirmed by the worker are added to the session register and CSV export.']};document.querySelectorAll('[data-mock]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-mock]').forEach(x=>x.classList.toggle('active',x===b));const d=mockCopy[b.dataset.mock];document.getElementById('mockScreen').innerHTML='<h3>'+d[0]+'</h3><p class="mock-quote">'+d[1]+'</p><p>'+d[2]+'</p>'}));
-    const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal:not(.visible)').forEach(el=>observer.observe(el));
-    const menu=document.getElementById('menuToggle');menu.addEventListener('click',()=>{const nav=document.getElementById('navlinks');const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('navlinks').classList.remove('open');menu.setAttribute('aria-expanded','false')}));
+    const mockCopy={voice:['Voice input','“Kamla Devi, 25 saal ki hai. ANC visit tha. Hb 8.5 hai.”','A demo note can be selected or recorded in the Streamlit app.'],extract:['Patient extraction','Kamla Devi · 25 years · ANC · Hb 8.5','Each field is shown with its transcript quote; multiple patients become separate review cards.'],rules:['Rule assessment','URGENT · Hb below configured threshold · danger-sign keyword detected','Risk classification happens in deterministic Python rules, not the language model.'],register:['Confirmed register','Kamla Devi · 25 · ANC · 8.5 · urgent','Only records confirmed by the worker are added to the session register and CSV export.']};const mockTabs=[...document.querySelectorAll('[data-mock]')];function selectMockTab(b,focus=false){mockTabs.forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-selected',String(active));x.tabIndex=active?0:-1});const d=mockCopy[b.dataset.mock];const panel=document.getElementById('mockScreen');panel.setAttribute('aria-labelledby',b.id);panel.innerHTML='<h3>'+d[0]+'</h3><p class="mock-quote">'+d[1]+'</p><p>'+d[2]+'</p>';if(focus)b.focus()}mockTabs.forEach((b,i)=>{b.addEventListener('click',()=>selectMockTab(b));b.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(i+1)%mockTabs.length;else if(e.key==='ArrowLeft')next=(i-1+mockTabs.length)%mockTabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=mockTabs.length-1;else return;e.preventDefault();selectMockTab(mockTabs[next],true)})});
+    if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal:not(.visible)').forEach(el=>observer.observe(el))}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+    const menu=document.getElementById('menuToggle');menu.addEventListener('click',()=>{const nav=document.getElementById('navlinks');const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation')});document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('navlinks').classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation')}));
   </script>
 </body>
 </html>
