@@ -76,3 +76,7 @@ The smoke test requires a real local WAV sample and a configured key; it does no
 ## Medical disclaimer
 
 Prototype decision-support tool. Risk rules must be verified against current MoHFW/NHM guidelines and do not replace clinical judgment. This is not a diagnostic device.
+
+## License
+
+The original source code is licensed under the [MIT License](LICENSE).
