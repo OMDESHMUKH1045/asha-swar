@@ -1,6 +1,12 @@
-# 🩺 ASHA Voice Register
+# ASHA Voice Register
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-238636)](LICENSE) ![Prototype](https://img.shields.io/badge/Prototype-245997) ![Python](https://img.shields.io/badge/Python-563d86) ![Streamlit](https://img.shields.io/badge/Streamlit-116466) ![Sarvam AI](https://img.shields.io/badge/Sarvam%20AI-454b55)
+
+[Setup](#setup) · [Run](#run) · [Tests](#tests) · [Medical disclaimer](#medical-disclaimer)
 
 A Streamlit prototype for turning ASHA home-visit voice notes into reviewable patient records. It supports Hindi, Marathi, English and code-mixed speech, with Sarvam transcription, structured extraction, traceable quotes, transparent Python rules, voice follow-up, read-back, confirmation, and CSV export.
+
+> Use synthetic notes for the demo. Speech and extraction requests go to external services. Run the [offline rules test](#tests) without sending any audio.
 
 ## Features
 
@@ -27,13 +33,27 @@ Voice → Sarvam STT → Transcript → Sarvam LLM Extraction
 
 ## Setup
 
-PowerShell:
+### Linux and macOS
+
+```bash
+git clone https://github.com/OMDESHMUKH1045/asha-swar.git
+cd asha-swar
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+### Windows PowerShell
 
 ```powershell
+git clone https://github.com/OMDESHMUKH1045/asha-swar.git
+cd asha-swar
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
+
+### API configuration
 
 Add a `.env` file in this folder:
 
